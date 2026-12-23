@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Hub - Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Foodie Hub</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#menu">Food Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="cart-btn" onclick="showCart()">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Delicious Food Delivered To You</h1>
+            <p>Order your favourite food from the best restaurants.</p>
+            <a href="#restaurants" class="main-btn">Explore Restaurants</a>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section class="section" id="restaurants">
+        <h2>Popular Restaurants</h2>
+
+        <div class="restaurant-container">
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+                     alt="Pizza restaurant">
+                <h3>Pizza Palace</h3>
+                <p>Pizza and Italian Food</p>
+                <span>⭐ 4.5</span>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                     alt="Burger restaurant">
+                <h3>Burger House</h3>
+                <p>Burgers and Fast Food</p>
+                <span>⭐ 4.3</span>
+            </div>
+
+            <div class="restaurant-card">
+                <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600"
+                     alt="Biryani restaurant">
+                <h3>Spicy Biryani</h3>
+                <p>Indian Traditional Food</p>
+                <span>⭐ 4.7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Menu Section -->
+    <section class="section menu-section" id="menu">
+        <h2>Our Food Menu</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search your favourite food..."
+            oninput="searchFood()"
+        >
+
+        <div class="category-buttons">
+            <button onclick="filterFood('All')">All</button>
+            <button onclick="filterFood('Pizza')">Pizza</button>
+            <button onclick="filterFood('Burger')">Burger</button>
+            <button onclick="filterFood('Biryani')">Biryani</button>
+            <button onclick="filterFood('Dessert')">Dessert</button>
+        </div>
+
+        <div class="food-container" id="food-container">
+
+            <div class="food-card" data-category="Pizza">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+                <h3>Cheese Pizza</h3>
+                <p>Delicious cheese pizza</p>
+                <h4>₹199</h4>
+                <button onclick="addToCart(1)">Add to Cart</button>
+            </div>
+
+            <div class="food-card" data-category="Burger">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+                <h3>Chicken Burger</h3>
+                <p>Fresh and tasty burger</p>
+                <h4>₹149</h4>
+                <button onclick="addToCart(2)">Add to Cart</button>
+            </div>
+
+            <div class="food-card" data-category="Biryani">
+                <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" alt="Biryani">
+                <h3>Chicken Biryani</h3>
+                <p>Traditional spicy biryani</p>
+                <h4>₹249</h4>
+                <button onclick="addToCart(3)">Add to Cart</button>
+            </div>
+
+            <div class="food-card" data-category="Dessert">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Ice cream">
+                <h3>Ice Cream</h3>
+                <p>Sweet and creamy dessert</p>
+                <h4>₹99</h4>
+                <button onclick="addToCart(4)">Add to Cart</button>
+            </div>
+
+            <div class="food-card" data-category="Pizza">
+                <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Veg pizza">
+                <h3>Veg Pizza</h3>
+                <p>Fresh vegetable pizza</p>
+                <h4>₹179</h4>
+                <button onclick="addToCart(5)">Add to Cart</button>
+            </div>
+
+            <div class="food-card" data-category="Burger">
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="Veg burger">
+                <h3>Veg Burger</h3>
+                <p>Delicious vegetable burger</p>
+                <h4>₹119</h4>
+                <button onclick="addToCart(6)">Add to Cart</button>
+            </div>
+
+        </div>
+        <p id="no-results" hidden>No food items found.</p>
+    </section>
+
+    <!-- Shopping Cart -->
+    <section class="cart-section" id="cart-section">
+        <h2>Shopping Cart</h2>
+
+        <div id="cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <h3>Total Amount: ₹<span id="total">0</span></h3>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Place Order
+        </button>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: foodiehub@example.com</p>
+        <p>Phone: +91 9876543210</p>
+        <p>Address: India</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Foodie Hub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
